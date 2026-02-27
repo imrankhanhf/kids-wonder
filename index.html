@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Wonder Khazana | Kindergarten Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description"
+        content="A magical kindergarten educational website featuring interactive rhymes in English and Urdu with modern design and animations.">
+</head>
+
+<body>
+    <!-- Parental Lock Overlay -->
+    <div id="parentalLock" class="lock-screen modal">
+        <div class="glass-panel text-center">
+            <h2 style="color:var(--primary-color); margin-bottom: 20px;"><i class="fas fa-lock"></i> Parental Control
+            </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Ask your parents to enter the code to play!</p>
+            <h3 id="mathQuestion" style="font-size: 2rem; margin-bottom: 20px; color: var(--quaternary-color);"></h3>
+            <div class="pin-input-container">
+                <input type="number" id="pinInput" class="pin-input" placeholder="00" min="0" max="99">
+                <button id="unlockBtn" class="nav-btn active">Unlock</button>
+            </div>
+            <p id="lockError" style="color: red; margin-top: 15px; display: none;">Incorrect answer, try again!</p>
+        </div>
+    </div>
+
+    <div id="app" class="app-container hidden">
+        <!-- Magic floating background elements -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fas fa-magic magic-wand"></i>
+                <h1>Kids Wonder</h1>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-lang="en">🇬🇧 English Rhymes</button>
+                <button class="nav-btn" data-lang="ur">🇵🇰 اردو نظمیں</button>
+                <button class="nav-btn surprise-btn" id="surpriseBtn"><i class="fas fa-gift"></i> Surprise!</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero-section">
+                <h2 class="welcome-text">Welcome to the Magical World of Learning!</h2>
+                <p class="subtitle">Click on a magical card to start listening and learning.</p>
+            </section>
+
+            <section class="rhymes-grid" id="rhymesGrid">
+                <!-- Rhyme cards will be injected here by JS -->
+            </section>
+        </main>
+
+        <!-- Player Modal -->
+        <div id="playerModal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <button class="close-btn" id="closeBtn">&times;</button>
+                <div id="effectsLayer" class="effects-layer"></div>
+                <h2 id="playerTitle">Rhyme Title</h2>
+                <div class="video-container">
+                    <iframe id="videoPlayer" class="video-element" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen style="display:none; height: 250px;"></iframe>
+                    <div id="videoFallback" class="player-visual">
+                        <div class="pulsing-circle">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="lyrics-container">
+                    <p id="playerLyrics" class="lyrics-text"></p>
+                </div>
+                <div class="player-controls">
+                    <button class="nav-btn active" id="backToMainBtn" style="width: 100%; font-size: 1.2rem;"><i
+                            class="fas fa-arrow-left"></i> Close Video & Go Back</button>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="parent-corner">
+                <button id="parentPromptBtn" class="parent-btn"><i class="fas fa-lock"></i> Parents / Teachers
+                    Area</button>
+            </div>
+            <p>Made with ❤️ designed with modern tools so it can be updated easily over time.</p>
+        </footer>
+    </div>
+
+    <!-- Notification system for prompts -->
+    <div id="notificationArea" class="notification-area"></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
